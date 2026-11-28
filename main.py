@@ -17,8 +17,11 @@ n = int(text)
 # Store each task as [duration, task number]
 tasks = []
 for i in range(n):
-    d = int(input("Duration of task " + str(i + 1) + " (minutes): "))
-    tasks.append([d, i + 1])
+    text = input("Duration of task " + str(i + 1) + " (minutes): ").strip()
+    while text.isdigit() == False or int(text) == 0:
+        print("Invalid input. Enter a whole number greater than 0.")
+        text = input("Duration of task " + str(i + 1) + " (minutes): ").strip()
+    tasks.append([int(text), i + 1])
 
 # Shortest task first (equal durations keep their input order)
 tasks.sort()
