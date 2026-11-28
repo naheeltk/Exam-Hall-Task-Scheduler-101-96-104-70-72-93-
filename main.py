@@ -1,14 +1,26 @@
 print("=== Exam-Hall Task Scheduler ===")
-available = int(input("Available time (minutes): "))
-n = int(input("Number of revision tasks: "))
 
+# Read the available time
+text = input("Available time (minutes): ").strip()
+while text.isdigit() == False:
+    print("Invalid input. Enter a whole number.")
+    text = input("Available time (minutes): ").strip()
+available = int(text)
 
+# Read the number of tasks
+text = input("Number of revision tasks: ").strip()
+while text.isdigit() == False:
+    print("Invalid input. Enter a whole number.")
+    text = input("Number of revision tasks: ").strip()
+n = int(text)
+
+# Store each task as [duration, task number]
 tasks = []
 for i in range(n):
     d = int(input("Duration of task " + str(i + 1) + " (minutes): "))
     tasks.append([d, i + 1])
 
-
+# Shortest task first (equal durations keep their input order)
 tasks.sort()
 
 remaining = available
