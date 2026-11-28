@@ -2,5 +2,9 @@ print("=== Exam-Hall Task Scheduler ===")
 available = int(input("Available time (minutes): "))
 n = int(input("Number of revision tasks: "))
 
-print("Available time =", available)
-print("Number of tasks =", n)
+durations = []
+for i in range(n):
+    d = int(input("Duration of task " + str(i + 1) + " (minutes): "))
+    durations.append(d)
+
+print("Durations =", durations)
