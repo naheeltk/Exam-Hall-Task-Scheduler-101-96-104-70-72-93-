@@ -1,0 +1,78 @@
+PSEUDOCODE
+-------------
+
+FUNCTION read_whole_number(prompt, allow_zero)
+    LOOP forever
+        text <- INPUT(prompt), trimmed
+        IF text is not all digits THEN
+            PRINT "Invalid input"
+            CONTINUE
+        END IF
+        value <- INTEGER(text)
+        IF value = 0 AND allow_zero = FALSE THEN
+            PRINT "Value must be greater than 0"
+            CONTINUE
+        END IF
+        RETURN value
+    END LOOP
+END FUNCTION
+
+
+FUNCTION schedule_tasks(available, durations)
+    tasks <- empty list
+    FOR i <- 0 TO length(durations) - 1
+        APPEND (durations[i], i + 1) TO tasks
+    END FOR
+
+    SORT tasks ascending          // by duration, then task number
+
+    remaining <- available
+    selected  <- empty list
+
+    FOR EACH (duration, task_no) IN tasks
+        IF duration <= remaining THEN
+            APPEND (task_no, duration) TO selected
+            remaining <- remaining - duration
+        END IF
+    END FOR
+
+    time_used <- available - remaining
+    RETURN selected, time_used
+END FUNCTION
+
+
+FUNCTION main()
+    PRINT "=== Exam-Hall Task Scheduler ==="
+    available <- read_whole_number("Available time", TRUE)
+    n         <- read_whole_number("Number of tasks", TRUE)
+
+    durations <- empty list
+    FOR i <- 1 TO n
+        d <- read_whole_number("Duration of task i", FALSE)
+        APPEND d TO durations
+    END FOR
+
+    IF n = 0 THEN
+        PRINT "No tasks entered. Nothing to schedule."
+        RETURN
+    END IF
+
+    selected, time_used <- schedule_tasks(available, durations)
+
+    IF length(selected) = 0 THEN
+        PRINT "No task fits in the available time."
+    ELSE
+        PRINT "Selected tasks (in order of study):"
+        FOR EACH (task_no, duration) IN selected
+            PRINT "Task", task_no, "->", duration, "min"
+        END FOR
+        chosen <- list of all durations in selected
+        PRINT "Selected durations =", chosen
+    END IF
+
+    PRINT "Tasks completed =", length(selected)
+    PRINT "Time used       =", time_used, "of", available
+    PRINT "Time left       =", available - time_used
+END FUNCTION
+
+CALL main()
