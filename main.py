@@ -8,12 +8,12 @@ for i in range(n):
     durations.append(d)
 
 
-duration.sort()
+durations.sort()
 
 
 remaining = available
 selected = []
-for d in duration:
+for d in durations:
     if d <= remaining:
         selected.append(d)
         remaining = remaining - d
