@@ -1,3 +1,6 @@
+# Microproject 7: Exam-Hall Task Scheduler
+# Strategy: Heuristics (shortest task first), secondary approach: greedy
+
 print("=== Exam-Hall Task Scheduler ===")
 
 # Read the available time
@@ -29,6 +32,7 @@ else:
     # Shortest task first (equal durations keep their input order)
     tasks.sort()
 
+    # Greedy selection: take a task if it fits in the remaining time
     remaining = available
     selected = []
     chosen = []
@@ -38,6 +42,7 @@ else:
             chosen.append(task[0])
             remaining = remaining - task[0]
 
+    print()
     if len(selected) == 0:
         print("No task fits in the available time.")
     else:
@@ -46,4 +51,5 @@ else:
             print("Task", task[1], "->", task[0], "min")
         print("Selected durations =", chosen)
     print("Tasks completed =", len(selected))
-    print("Time used =", available - remaining)
+    print("Time used =", available - remaining, "of", available, "minutes")
+    print("Time left =", remaining, "minutes")
