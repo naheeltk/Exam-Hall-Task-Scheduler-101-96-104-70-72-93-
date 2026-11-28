@@ -14,30 +14,36 @@ while text.isdigit() == False:
     text = input("Number of revision tasks: ").strip()
 n = int(text)
 
-# Store each task as [duration, task number]
-tasks = []
-for i in range(n):
-    text = input("Duration of task " + str(i + 1) + " (minutes): ").strip()
-    while text.isdigit() == False or int(text) == 0:
-        print("Invalid input. Enter a whole number greater than 0.")
+if n == 0:
+    print("No tasks entered. Nothing to schedule.")
+else:
+    # Store each task as [duration, task number]
+    tasks = []
+    for i in range(n):
         text = input("Duration of task " + str(i + 1) + " (minutes): ").strip()
-    tasks.append([int(text), i + 1])
+        while text.isdigit() == False or int(text) == 0:
+            print("Invalid input. Enter a whole number greater than 0.")
+            text = input("Duration of task " + str(i + 1) + " (minutes): ").strip()
+        tasks.append([int(text), i + 1])
 
-# Shortest task first (equal durations keep their input order)
-tasks.sort()
+    # Shortest task first (equal durations keep their input order)
+    tasks.sort()
 
-remaining = available
-selected = []
-chosen = []
-for task in tasks:
-    if task[0] <= remaining:
-        selected.append(task)
-        chosen.append(task[0])
-        remaining = remaining - task[0]
+    remaining = available
+    selected = []
+    chosen = []
+    for task in tasks:
+        if task[0] <= remaining:
+            selected.append(task)
+            chosen.append(task[0])
+            remaining = remaining - task[0]
 
-print("Selected tasks (in order of study):")
-for task in selected:
-    print("Task", task[1], "->", task[0], "min")
-print("Selected durations =", chosen)
-print("Tasks completed =", len(selected))
-print("Time used =", available - remaining)
+    if len(selected) == 0:
+        print("No task fits in the available time.")
+    else:
+        print("Selected tasks (in order of study):")
+        for task in selected:
+            print("Task", task[1], "->", task[0], "min")
+        print("Selected durations =", chosen)
+    print("Tasks completed =", len(selected))
+    print("Time used =", available - remaining)
