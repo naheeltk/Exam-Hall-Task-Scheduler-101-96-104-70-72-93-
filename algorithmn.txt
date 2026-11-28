@@ -1,0 +1,36 @@
+ALGORITHM
+---------
+Start.
+
+Display the title "Exam-Hall Task Scheduler".
+
+Read "available" (minutes, ≥ 0). Repeat until the input is valid (digits only, no signs or letters).
+
+Read "n" (number of tasks, ≥ 0) with the same validation.
+
+For each task "i = 1 to n":
+
+- Read "duration" (must be > 0, validated).
+- Store it in the list "durations".
+
+If "n = 0", print "No tasks entered. Nothing to schedule." and stop.
+
+Schedule the tasks:
+
+- Build a list "tasks" of pairs "(duration, task_no)".
+- Sort "tasks" in ascending order. Ties are broken by task number, so input order is kept.
+- Set "remaining = available" and "selected = empty list".
+- For each "(duration, task_no)" in the sorted "tasks":
+  - If "duration ≤ remaining":
+    - Add "(task_no, duration)" to "selected".
+    - "remaining = remaining - duration".
+  - Otherwise, skip the task.
+- Set "time_used = available - remaining".
+
+Display the output:
+
+- If "selected" is empty, print "No task fits in the available time."
+- Otherwise, print each selected task with its duration, then the list of selected durations.
+- Print the number of tasks completed, the time used, and the time left.
+
+Stop.
