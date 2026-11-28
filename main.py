@@ -9,4 +9,15 @@ for i in range(n):
 
 
 duration.sort()
-print("Sorted durations =", durations)
+
+
+remaining = available
+selected = []
+for d in duration:
+    if d <= remaining:
+        selected.append(d)
+        remaining = remaining - d
+
+print("Selected durations =", selected)
+print("Tasks completed =", len(selected))
+print("Time used =", available - remaining)
