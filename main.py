@@ -7,4 +7,6 @@ for i in range(n):
     d = int(input("Duration of task " + str(i + 1) + " (minutes): "))
     durations.append(d)
 
-print("Durations =", durations)
+
+duration.sort()
+print("Sorted durations =", durations)
