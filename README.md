@@ -6,8 +6,10 @@ MEA Engineering College, Perinthalmanna · Academic Year 2026–27 · Batch S1CS
 
 > A Python program that schedules revision tasks by selecting the shortest tasks first, helping a student complete as many whole tasks as possible within a fixed amount of available time.
 
+**GitHub link:** https://github.com/naheeltk/Exam-Hall-Task-Scheduler-101-96-104-70-72-93-
+
 ---
-github link - https://github.com/naheeltk/Exam-Hall-Task-Scheduler-101-96-104-70-72-93-.git
+
 ## Team Members
 
 | No. | Name | Roll Number |
@@ -52,7 +54,6 @@ A student has a fixed amount of free time before an examination and a list of re
 - **Selection approach:** Greedy
 - **Rule:** Shortest task first
 
-
 The program sorts tasks by duration in ascending order and selects each task when it fits in the remaining time. This provides a simple scheduling rule intended to maximize the number of whole tasks completed.
 
 ---
@@ -69,6 +70,7 @@ The program sorts tasks by duration in ascending order and selects each task whe
 8. Display the selected tasks and summary.
 
 ---
+
 ## Requirements
 
 - Python 3.x
@@ -78,6 +80,7 @@ The program sorts tasks by duration in ascending order and selects each task whe
 No third-party Python packages are required; the project uses the Python standard library.
 
 ---
+
 ## Run the Program
 
 1. Clone or download this repository.
@@ -92,6 +95,7 @@ python main.py
 On some systems, use `python3 main.py` instead.
 
 ---
+
 ## Sample Run
 
 ### Normal case
@@ -106,13 +110,13 @@ Duration of task 3 (minutes): 25
 Duration of task 4 (minutes): 15
 
 Selected tasks (in order of study):
-  Task 2 -> 10 min
-  Task 4 -> 15 min
-  Task 3 -> 25 min
+Task 2 -> 10 min
+Task 4 -> 15 min
+Task 3 -> 25 min
 Selected durations = [10, 15, 25]
-Tasks completed    = 3
-Time used          = 50 of 60 minutes
-Time left          = 10 minutes
+Tasks completed = 3
+Time used = 50 of 60 minutes
+Time left = 10 minutes
 ```
 
 ### No task fits
@@ -124,64 +128,74 @@ Duration of task 1 (minutes): 10
 Duration of task 2 (minutes): 20
 
 No task fits in the available time.
-Tasks completed    = 0
-Time used          = 0 of 5 minutes
-Time left          = 5 minutes
+Tasks completed = 0
+Time used = 0 of 5 minutes
+Time left = 5 minutes
 ```
 
 ### Invalid input
 
 ```
 Available time (minutes): -5
-Invalid input: enter a non-negative whole number (no signs or letters).
+Invalid input. Enter a whole number.
 Available time (minutes): 60
 ```
 
 ---
+
 ## Test Cases
 
-| No. | Test | Input (summary) | Expected result |
-|---:|---|---|---|
-| 1 | Normal | 60 minutes; durations 30, 10, 25, 15 | Tasks 2, 4, 3 selected; 3 tasks; 50 minutes used |
-| 2 | Exact fit | 40 minutes; durations 10, 30 | Both tasks selected; 40 used; 0 left |
-| 3 | Boundary | 30 minutes; one task of 30 | Task 1 selected; 30 used; 0 left |
-| 4 | No task fits | 5 minutes; durations 10, 20 | 0 tasks; 0 used; 5 left |
-| 5 | Equal durations | 20 minutes; durations 10, 10, 10 | Tasks 1 and 2 selected; 20 used |
-| 6 | No tasks | 60 minutes; task count 0 | Inform user no tasks were entered |
-| 7 | Zero available time | 0 minutes; durations 5, 5 | No tasks selected |
-| 8 | Negative available time | -5 | Reject input and prompt again |
-| 9 | Negative duration | -10 | Reject input and prompt again |
-| 10 | Zero duration | 0 | Reject input and prompt again |
-| 11 | Invalid formats | Letters or decimals (e.g. `abc`, `2.5`) | Reject input and prompt again |
+| ID | Test | Input (summary) | Expected result |
+|---|---|---|---|
+| T1 | Normal | 60 minutes; durations 30, 10, 25, 15 | Tasks 2, 4, 3 selected; 3 tasks; 50 minutes used; 10 left |
+| T2 | Normal (all tasks fit) | 100 minutes; durations 10, 20, 30 | All three tasks selected; 60 used; 40 left |
+| T3 | Normal (mixed order) | 90 minutes; durations 45, 20, 35, 15, 50 | Tasks 4, 2, 3 selected; 70 used; 20 left |
+| T4 | Boundary (exact fit) | 30 minutes; one task of 30 | Task 1 selected; 30 used; 0 left |
+| T5 | Equal durations | 20 minutes; durations 10, 10, 10 | Tasks 1 and 2 selected; 20 used |
+| T6 | Boundary (sum equals time) | 45 minutes; durations 20, 30, 25 | Tasks 1 and 3 selected; 45 used; 0 left |
+| T7 | Zero available time | 0 minutes; durations 5, 5 | No task fits; 0 used |
+| T8 | No tasks | 30 minutes; task count 0 | Inform user no tasks were entered |
+| T9 | No task fits | 5 minutes; durations 10, 20 | 0 tasks; 0 used; 5 left |
+| T10 | Invalid available time | `abc`, then 60 | Reject input and prompt again |
+| T11 | Invalid task count | `-3`, then 1 | Reject input and prompt again |
+| T12 | Invalid durations | `0`, `-5`, `7.5`, then 15 | Reject each and prompt again; 15 accepted |
+| T13 | Limitation | 10 minutes; durations 2, 5, 5 | Tasks 1 and 2 selected; 7 used (shortest-first does not always use all the time) |
 
 ---
+
 ## Project Files
 
 - `main.py` — Python program
-- `Algorithm` — algorithm document
-- `Pseudocode` — pseudocode document
-- `flowchart/` — flowchart pdf
-- `docs/` — project report and presentation
-- `Screenshots/` — execution and project screenshots (if included)
+- `algorithmn.txt` — algorithm document
+- `pseudocode.txt` — pseudocode document
+- `flowchart/` — flowchart PDF
+- `screenshots/test cases/` — execution screenshots
 - `README.md` — project documentation
 
 ---
+
 ## Screenshots
 
-Add the project screenshots in the `Screenshots/` folder and update these links to match the actual filenames.
+### Normal execution
+![Normal execution](screenshots/test%20cases/normal_execution.png)
 
+### All tasks fit
+![All tasks fit](screenshots/test%20cases/all_tasks_fit.png)
 
-| Screenshot | Suggested filename |
-|---|---|
-| Normal execution | `normal_execution.png` |
-| All tasks fit | `all_tasks_fit.png` |
-| Some tasks fit | `some_tasks_fit.png` |
-| Invalid input handling | `invalid_input.png` |
-| No tasks entered | `zero_tasks.png` |
-| No task fits | `no_task_fits.png` |
-| Git commit history | `commits.png` |
+### Some tasks fit
+![Some tasks fit](screenshots/test%20cases/some_tasks_fit.png)
+
+### Invalid input handling
+![Invalid input handling](screenshots/test%20cases/invalid_input.png)
+
+### No tasks entered
+![No tasks entered](screenshots/test%20cases/zero_tasks.png)
+
+### No task fits
+![No task fits](screenshots/test%20cases/no_task_fits.png)
 
 ---
+
 ## Evaluation
 
 - **Correctness:** A task is selected only when its duration fits within the remaining time.
@@ -191,32 +205,35 @@ Add the project screenshots in the `Screenshots/` folder and update these links 
 - **Limitations:** The scheduler does not account for task priority, difficulty, deadlines, or importance; it focuses on maximizing the count of tasks.
 
 ---
+
 ## Future Scope
 
 Possible improvements include adding task priority, difficulty levels, deadlines, or a more flexible scheduling strategy.
 
 ---
+
 ## Conclusion
 
 The Exam-Hall Task Scheduler applies a shortest-task-first heuristic with a greedy selection process to help schedule revision tasks within a fixed time limit. It validates inputs, selects tasks that fit, and reports the selected tasks and time summary.
 
 ---
+
 ## Repository Structure
 
 ```text
-Exam-Hall-Task-Scheduler/
+Exam-Hall-Task-Scheduler-101-96-104-70-72-93-/
 ├── main.py
 ├── README.md
-├── Algorithm
-├── Pseudocode
+├── algorithmn.txt
+├── pseudocode.txt
 ├── flowchart/
-│   └── (flowchart file)
-├── docs/
-│   ├── Project_Report
-│   └── Presentation
-└── Screenshots/
+│   └── flowchart.pdf
+└── screenshots/
+    └── test cases/
 ```
+
 ---
+
 ## Course Information
 
 - **Course:** UCEST105 — Algorithmic Thinking with Python
